@@ -1,0 +1,75 @@
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;600;700&family=Roboto+Mono:wght@400;500;700&display=swap");
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --tf-bg-page: #fafafa;
+  --tf-bg-surface: #ffffff;
+  --tf-bg-elevated: #f4f4f5;
+  --tf-border: #e5e5e5;
+  --tf-text-primary: #262627;
+  --tf-text-secondary: #6b7280;
+  --tf-btn-primary: #262627;
+  --tf-btn-primary-hover: #191919;
+  --tf-btn-primary-text: #ffffff;
+  --tf-emerald: #026451;
+  --tf-ai-bg: #f3eeff;
+  --tf-ai-accent: #8b5cf6;
+}
+
+html.dark {
+  --tf-bg-page: #191919;
+  --tf-bg-surface: #262627;
+  --tf-bg-elevated: #2f2f31;
+  --tf-border: #3a3a3d;
+  --tf-text-primary: #f5f5f5;
+  --tf-text-secondary: #a1a1aa;
+  --tf-btn-primary: #ffffff;
+  --tf-btn-primary-hover: #e5e5e5;
+  --tf-btn-primary-text: #191919;
+  --tf-emerald: #10b981;
+  --tf-ai-bg: #2e2347;
+  --tf-ai-accent: #a78bfa;
+}
+
+body {
+  background-color: var(--tf-bg-page);
+  color: var(--tf-text-primary);
+  font-family: "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+@keyframes tfSlideUpIn {
+  0% {
+    opacity: 0;
+    transform: translateY(28px);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes tfSlideDownIn {
+  0% {
+    opacity: 0;
+    transform: translateY(-28px);
+    filter: blur(2px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+.tf-animate-forward {
+  animation: tfSlideUpIn 400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.tf-animate-backward {
+  animation: tfSlideDownIn 400ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
