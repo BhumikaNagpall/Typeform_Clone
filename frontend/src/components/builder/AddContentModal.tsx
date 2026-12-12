@@ -7,7 +7,6 @@ import {
   ChevronDown,
   CreditCard,
   DoorOpen,
-  Flag,
   Hash,
   ListChecks,
   Mail,
@@ -19,6 +18,7 @@ import {
   X,
 } from "lucide-react";
 import { QuestionType } from "@/types/form";
+import { TypeformEndingIcon } from "@/components/layout/TypeformLogo";
 import { QUESTION_CATALOG, QuestionTypeMeta } from "./questionCatalog";
 
 interface AddContentModalProps {
@@ -259,8 +259,8 @@ export function AddContentModal({
                   }}
                   className="w-full flex items-center gap-2.5 p-2 rounded-xl hover:bg-[var(--tf-bg-elevated)] transition text-left cursor-pointer"
                 >
-                  <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[#F3F4F6] text-[#374151]">
-                    <Flag className="w-4 h-4" />
+                  <span className="w-8 h-8 rounded-lg flex items-center justify-center shrink-0 bg-[#E4E4E7] text-[#374151]">
+                    <TypeformEndingIcon className="w-4 h-4" />
                   </span>
                   <p className="text-sm font-medium">End Screen</p>
                 </button>

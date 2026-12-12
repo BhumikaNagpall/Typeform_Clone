@@ -5,7 +5,6 @@ import {
   ArrowLeft,
   ChevronDown,
   DoorOpen,
-  Flag,
   Gem,
   HelpCircle,
   Palette,
@@ -26,6 +25,7 @@ import {
 } from "@/types/form";
 import { getQuestionMeta, QUESTION_CATALOG } from "./questionCatalog";
 import { QuestionTypeIcon } from "./AddContentModal";
+import { TypeformEndingIcon } from "@/components/layout/TypeformLogo";
 import { SelectedNode } from "./QuestionOutlineSidebar";
 import { ThemeEditorPanel } from "./ThemeEditorPanel";
 import { LogicRuleEditor } from "./LogicRuleEditor";
@@ -837,7 +837,7 @@ export function QuestionSettingsPanel({
               <div className="rounded-xl border border-[var(--tf-border)] bg-[var(--tf-bg-surface)] p-3.5 space-y-3 shadow-xs">
                 <div className="flex items-center justify-between pb-1 border-b border-[var(--tf-border)]">
                   <span className="inline-flex items-center gap-2 text-xs font-semibold">
-                    <Flag className="w-3.5 h-3.5 text-[var(--tf-text-secondary)]" />
+                    <TypeformEndingIcon className="w-3.5 h-3.5 text-[var(--tf-text-secondary)]" />
                     Ending Screen
                   </span>
                   {form.endings.length > 1 && (

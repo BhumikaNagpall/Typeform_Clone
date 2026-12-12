@@ -79,3 +79,29 @@ export function TypeformWorkspaceMark({ initial = "B" }: { initial?: string }) {
     </span>
   );
 }
+
+/** Ending / Exit screen icon (vertical bars + angled card matching Typeform Endings) */
+export function TypeformEndingIcon({ className = "w-3.5 h-3.5" }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 18 16"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={className}
+      aria-hidden="true"
+    >
+      <path
+        d="M2.5 3.5V12.5M5.25 3.5V12.5"
+        stroke="currentColor"
+        strokeWidth="1.5"
+        strokeLinecap="round"
+      />
+      <path
+        d="M8 4.4L14.5 2.5C15.1 2.33 15.7 2.78 15.7 3.4V12.6C15.7 13.22 15.1 13.67 14.5 13.5L8 11.6V4.4Z"
+        stroke="currentColor"
+        strokeWidth="1.45"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}

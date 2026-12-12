@@ -12,7 +12,6 @@ import {
   Eye,
   EyeOff,
   FileSpreadsheet,
-  Flag,
   Gem,
   GitBranch,
   LayoutGrid,
@@ -35,6 +34,7 @@ import { useToast } from "@/components/layout/ToastProvider";
 import { ComingSoonModal } from "@/components/layout/ComingSoonModal";
 import { getQuestionMeta } from "./questionCatalog";
 import { QuestionTypeIcon } from "./AddContentModal";
+import { TypeformEndingIcon } from "@/components/layout/TypeformLogo";
 import { LogicRuleEditor } from "./LogicRuleEditor";
 
 interface WorkflowViewProps {
@@ -296,8 +296,8 @@ export function WorkflowView({ form, onFormUpdated }: WorkflowViewProps) {
                     key={ending.id}
                     className="px-3 py-2 rounded-xl border border-[var(--tf-border)] bg-[var(--tf-bg-page)] shadow-xs flex items-center gap-2"
                   >
-                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[11px] font-semibold bg-[#F3F4F6] text-[#374151]">
-                      <Flag className="w-3 h-3" />
+                    <span className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-md text-[11px] font-semibold bg-[#E4E4E7] text-[#374151]">
+                      <TypeformEndingIcon className="w-3.5 h-3.5" />
                       <span>{String.fromCharCode(65 + idx)}</span>
                     </span>
                     <span className="text-xs font-medium max-w-[140px] truncate">
