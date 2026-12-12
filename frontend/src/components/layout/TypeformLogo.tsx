@@ -4,7 +4,7 @@ export function TypeformLogo({ className = "h-5" }: { className?: string }) {
   return (
     <span className="inline-flex items-center">
       <svg
-        viewBox="0 0 32 24"
+        viewBox="0 0 32 22"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         className={`${className} w-auto`}
@@ -13,12 +13,19 @@ export function TypeformLogo({ className = "h-5" }: { className?: string }) {
         <rect
           x="1"
           y="2"
-          width="7.5"
-          height="20"
-          rx="3.75"
+          width="5.5"
+          height="18"
+          rx="2.75"
           fill="currentColor"
         />
-        <ellipse cx="20.5" cy="12" rx="9" ry="10.5" fill="currentColor" />
+        <rect
+          x="9"
+          y="2"
+          width="22"
+          height="18"
+          rx="7"
+          fill="currentColor"
+        />
       </svg>
     </span>
   );
