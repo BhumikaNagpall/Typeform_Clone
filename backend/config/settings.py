@@ -20,14 +20,27 @@ def _env_list(name: str, default: list[str]) -> list[str]:
     return [item.strip() for item in raw.split(",") if item.strip()]
 
 
-SECRET_KEY = os.environ.get(
-    "SECRET_KEY",
-    "django-insecure-typeform-clone-local-dev-key-change-in-prod",
+SECRET_KEY = (
+    os.environ.get("SECRET_KEY")
+    or os.environ.get("DJANGO_SECRET_KEY")
+    or "django-insecure-typeform-clone-local-dev-key-change-in-prod"
 )
 
-DEBUG = _env_bool("DEBUG", True)
+DEBUG = (
+    _env_bool("DEBUG", True)
+    if os.environ.get("DEBUG") is not None
+    else _env_bool("DJANGO_DEBUG", True)
+)
 
-ALLOWED_HOSTS = _env_list("ALLOWED_HOSTS", ["localhost", "127.0.0.1", "*"])
+ALLOWED_HOSTS = _env_list(
+    "ALLOWED_HOSTS",
+    _env_list("DJANGO_ALLOWED_HOSTS", ["localhost", "127.0.0.1", "*"]),
+)
+
+CSRF_TRUSTED_ORIGINS = _env_list(
+    "CSRF_TRUSTED_ORIGINS",
+    ["http://localhost:3000", "http://127.0.0.1:3000", "https://*.vercel.app", "https://*.onrender.com"],
+)
 
 INSTALLED_APPS = [
     "django.contrib.admin",
