@@ -38,7 +38,7 @@ import { FormSummary } from "@/types/form";
 import { api } from "@/lib/api";
 import { useThemeMode } from "@/components/layout/ThemeModeProvider";
 import { useToast } from "@/components/layout/ToastProvider";
-import { TypeformLogo } from "@/components/layout/TypeformLogo";
+import { TypeformWorkspaceMark } from "@/components/layout/TypeformLogo";
 import { ComingSoonModal } from "@/components/layout/ComingSoonModal";
 import { PlansModal } from "@/components/layout/PlansModal";
 import { FormListTable, FormRowActionHandlers } from "./FormListTable";
@@ -306,34 +306,29 @@ export function WorkspaceShell() {
       <div className="flex-1 min-w-0 flex flex-col">
       {/* Row 1: Top Global Header (matching admin.typeform.com) */}
       <header className="h-14 px-4 sm:px-6 flex items-center justify-between gap-4 bg-[var(--tf-bg-surface)]">
-        <div className="flex items-center gap-3">
+        <div className="flex items-center gap-2">
           <Link
             href="/"
             title="My workspace"
-            className="text-[var(--tf-text-primary)] hover:opacity-80 transition"
+            className="inline-flex items-center hover:opacity-90 transition"
           >
-            <TypeformLogo className="h-5" />
+            <TypeformWorkspaceMark initial="B" />
           </Link>
-          <div className="flex items-center gap-2 pl-1">
-            <span className="w-7 h-7 rounded-md bg-[#4F7CAC] text-white text-xs font-semibold flex items-center justify-center">
-              B
-            </span>
-            <button
-              type="button"
-              onClick={() =>
-                setComingSoon({
-                  badge: "Workspace Profile",
-                  title: "bhumika.workspace",
-                  description:
-                    "Default creator organization workspace with SQLite persistence. Multi-user switching is simplified per assignment scope.",
-                })
-              }
-              className="inline-flex items-center gap-1 text-sm font-medium text-[var(--tf-text-primary)] hover:opacity-80 cursor-pointer"
-            >
-              <span>bhumika.workspace</span>
-              <ChevronDown className="w-3.5 h-3.5 text-[var(--tf-text-secondary)]" />
-            </button>
-          </div>
+          <button
+            type="button"
+            onClick={() =>
+              setComingSoon({
+                badge: "Workspace Profile",
+                title: "bhumika.workspace",
+                description:
+                  "Default creator organization workspace with SQLite persistence. Multi-user switching is simplified per assignment scope.",
+              })
+            }
+            className="inline-flex items-center gap-1 text-sm font-medium text-[var(--tf-text-primary)] hover:opacity-80 cursor-pointer"
+          >
+            <span>bhumika.workspace</span>
+            <ChevronDown className="w-3.5 h-3.5 text-[var(--tf-text-secondary)]" />
+          </button>
         </div>
 
         <div className="flex items-center gap-2 sm:gap-3">

@@ -56,3 +56,26 @@ export function TypeformFormsIcon({ className = "h-4" }: { className?: string })
     </svg>
   );
 }
+
+/** Combined Typeform vertical pill + blue rounded squircle initial badge used in Workspace header */
+export function TypeformWorkspaceMark({ initial = "B" }: { initial?: string }) {
+  return (
+    <span className="inline-flex items-center gap-[3px]">
+      <span
+        className="w-[5.5px] h-[20px] rounded-full bg-[var(--tf-text-primary)] shrink-0"
+        aria-hidden="true"
+      />
+      <span className="relative w-6 h-6 rounded-[7px] bg-[#3C6899] text-white text-xs font-medium flex items-center justify-center overflow-hidden shrink-0 shadow-2xs">
+        <span
+          className="absolute -left-2 top-0.5 w-4 h-5 rounded-full bg-white/15 pointer-events-none"
+          aria-hidden="true"
+        />
+        <span
+          className="absolute -right-2 top-0.5 w-4 h-5 rounded-full bg-white/15 pointer-events-none"
+          aria-hidden="true"
+        />
+        <span className="relative z-10">{initial}</span>
+      </span>
+    </span>
+  );
+}
