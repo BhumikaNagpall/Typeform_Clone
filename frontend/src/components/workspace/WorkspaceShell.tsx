@@ -309,7 +309,7 @@ export function WorkspaceShell() {
         <div className="flex items-center gap-3">
           <Link
             href="/"
-            title="Back to Typeform Landing Page"
+            title="My workspace"
             className="text-[var(--tf-text-primary)] hover:opacity-80 transition"
           >
             <TypeformLogo className="h-5" />

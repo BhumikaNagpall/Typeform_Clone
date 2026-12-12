@@ -10,7 +10,7 @@ A fullstack conversational form builder replicating **Typeform's** UI, UX, 3-pan
 
 | Layer | Technology | Purpose |
 |---|---|---|
-| **Frontend** | Next.js 16 (App Router), TypeScript, Tailwind CSS v4, `@dnd-kit`, `lucide-react` | Landing page, Creator Workspace, 3-pane Builder, Workflow graph, Share/Connect, Results, Live Preview & Public Respondent Flow |
+| **Frontend** | Next.js 16 (App Router), TypeScript, Tailwind CSS v4, `@dnd-kit`, `lucide-react` | Creator Workspace (`/`), 3-pane Builder, Workflow graph, Share/Connect, Results, Live Preview & Public Respondent Flow |
 | **Backend** | Python 3.12, Django 5 + Django REST Framework, `django-cors-headers`, Pillow | REST APIs, validation engine, logic evaluation, session funnel analytics, CSV streaming, file storage |
 | **Database** | SQLite (`backend/db.sqlite3`) | Normalized 9-table schema with UUID primary keys, relational snapshots, and pre-seeded demo data |
 
@@ -24,7 +24,7 @@ To keep code clean, modular, and explainable, the system was divided into **5 sp
 |---|---|---|
 | **`architect-lead`** *(Lead Architect & Coordinator)* | `#1` | System contracts ([ARCHITECTURE.md](./docs/ARCHITECTURE.md)), roadmap ([GITHUB_ISSUES.md](./docs/GITHUB_ISSUES.md)), Next.js bootstrap, TypeScript interfaces (`frontend/src/types/`), API client (`lib/api.ts`), theme CSS tokens |
 | **`django-backend`** *(Django & SQLite Bot)* | `#2 – #5` | Normalized ORM models (`models.py`), DRF serializers (`serializers.py`), validation & branching engine (`logic_engine.py`), analytics/CSV/synthetic response services (`services.py`), REST views (`views.py`), `seed_demo` management command, Django test suite (`forms_app/tests/`) |
-| **`builder-ui`** *(Workspace & Builder UI Bot)* | `#6 – #8` | Editorial landing page (`LandingPage.tsx`), Creator Workspace (`WorkspaceShell.tsx`, `FormListTable.tsx`, `FormCardGrid.tsx`, `CreateFormStudio.tsx`, `PlansModal.tsx`), 3-pane Builder (`BuilderContentView.tsx`, `QuestionOutlineSidebar.tsx`, `AddContentModal.tsx`, `BuilderStagePreview.tsx`, `QuestionSettingsPanel.tsx`), Theme Editor (`ThemeEditorPanel.tsx`), Workflow Node Graph (`WorkflowView.tsx`), Connect & Share (`ConnectView.tsx`, `ShareView.tsx`) |
+| **`builder-ui`** *(Workspace & Builder UI Bot)* | `#6 – #8` | Creator Workspace (`WorkspaceShell.tsx`, `FormListTable.tsx`, `FormCardGrid.tsx`, `CreateFormStudio.tsx`, `PlansModal.tsx`), 3-pane Builder (`BuilderContentView.tsx`, `QuestionOutlineSidebar.tsx`, `AddContentModal.tsx`, `BuilderStagePreview.tsx`, `QuestionSettingsPanel.tsx`), Theme Editor (`ThemeEditorPanel.tsx`), Workflow Node Graph (`WorkflowView.tsx`), Connect & Share (`ConnectView.tsx`, `ShareView.tsx`) |
 | **`respondent-ux`** *(Respondent Flow Bot)* | `#9 – #10` | Public `/f/[slug]` & `/preview/[id]` player (`RespondentPlayer.tsx`), smooth CSS slide transitions, `ProgressBar.tsx`, `WelcomeSlide.tsx`, `QuestionSlide.tsx`, `EndingSlide.tsx`, `BottomNavControls.tsx`, keyboard navigation, and modular field inputs (`TextInputField`, `ChoiceInputField`, `YesNoInputField`, `RatingInputField`, `FileUploadField`) |
 | **`results-qa-docs`** *(Results, Docs & QA Bot)* | `#11 – #12` | Results dashboard (`ResultsShell.tsx`, `PerformanceTab.tsx`, `SummaryTab.tsx`, `ResponsesTab.tsx`, `ResponseDetailDrawer.tsx`), deployment configs (`render.yaml`, `backend/Dockerfile`), E2E smoke verification, and documentation (`README.md`) |
 
@@ -50,7 +50,7 @@ flowchart LR
   - Question types: **Short Text**, **Long Text**, **Multiple Choice**, **Dropdown**, **Email**, **Number**, **Yes/No**, **Rating**, plus bonus **File Upload**
   - Per-question settings: **Required** toggle, **Description / Help text**, searchable colored-icon **Answer** type dropdown, type-specific constraints (`max_length`, `min`/`max`, choices, `allow_multiple`, `randomize`, `"Other"`, rating shape/steps), plus **Question: Text | Video** split-layout toggle
   - Desktop/Mobile live WYSIWYG canvas and interactive **Preview** (`/preview/[id]`)
-- **2. Form Management (CRUD) (`/workspace`)**
+- **2. Form Management (CRUD) (`/`, `/workspace`)**
   - List & Grid views showing form status (`Draft` / `Published`), response count, completion rate, search, filter (`All` / `Published` / `Draft`), and sort (`Date updated`, `Date created`, `Alphabetical`)
   - Create (blank, starter blueprint, or AI prompt studio), rename, duplicate, delete, publish/unpublish, and copy public `/f/[slug]` URL
   - Multi-workspace sidebar (`Add workspace` modal, `Rename` / `Leave` / `Delete` workspace actions) and persisted SQLite form definitions
@@ -79,7 +79,7 @@ flowchart LR
 - **CSV Export**: Streaming UTF-8 download via `GET /api/forms/<id>/responses/export/?include_test=true|false`
 - **Partial-Response Tracking & Drop-off Funnel**: `FormSession` (`POST`/`PATCH /sessions/`, `pagehide` keepalive sync) computing starts, completion rate, and per-question drop-offs
 - **File-Upload Question Type**: Multipart upload (`backend/media/uploads/`), extension/size validation, inline image preview, and file download in Results
-- **Dark Mode**: Persistent light/dark theme toggle (`ThemeModeProvider`) across Landing, Workspace, Builder, Share, Connect, Workflow, and Results
+- **Dark Mode**: Persistent light/dark theme toggle (`ThemeModeProvider`) across Workspace, Builder, Share, Connect, Workflow, and Results
 
 ---
 
@@ -114,15 +114,14 @@ Typefont_clone/
         ├── app/
         │   ├── icon.svg              # Typeform favicon
         │   ├── globals.css           # Theme tokens, dark mode & slide animations
-        │   ├── page.tsx              # Marketing landing page (/)
-        │   ├── workspace/            # Creator workspace & new-form AI studio
+        │   ├── page.tsx              # Creator Workspace entry (/)
+        │   ├── workspace/            # Creator Workspace alias & new-form AI studio
         │   ├── forms/[id]/edit/      # 3-pane Builder, Workflow, Connect & Share
         │   ├── forms/[id]/results/   # Performance, Summary & Responses
         │   ├── preview/[id]/         # Interactive Desktop/Mobile preview mode
         │   └── f/[slug]/             # Public no-auth respondent player
         ├── components/
         │   ├── layout/               # TopBuilderHeader, TypeformLogo, PlansModal, ThemeModeProvider, ToastProvider, ComingSoonModal
-        │   ├── landing/              # LandingPage
         │   ├── workspace/            # WorkspaceShell, FormListTable, FormCardGrid, CreateFormStudio
         │   ├── builder/              # BuilderContentView, QuestionOutlineSidebar, BuilderStagePreview, QuestionSettingsPanel, ThemeEditorPanel, LogicRuleEditor, WorkflowView, ConnectView, ShareView, AddContentModal, questionCatalog
         │   ├── respondent/           # RespondentPlayer, WelcomeSlide, QuestionSlide, EndingSlide, ProgressBar, BottomNavControls, inputs/*
